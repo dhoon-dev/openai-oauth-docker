@@ -1,0 +1,9 @@
+.agents
+.codex
+.docker-build-config
+.git
+.serena
+openai-oauth-src
+
+.DS_Store
+*.log

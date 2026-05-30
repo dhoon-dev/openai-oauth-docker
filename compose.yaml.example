@@ -1,0 +1,23 @@
+services:
+  openai-oauth:
+    image: openai-oauth:local
+    build:
+      context: .
+      args:
+        BUN_VERSION: ${BUN_VERSION:-1.2.18}
+        OPENAI_OAUTH_REPO: ${OPENAI_OAUTH_REPO:-https://github.com/EvanZhouDev/openai-oauth.git}
+        OPENAI_OAUTH_REF: ${OPENAI_OAUTH_REF:-main}
+    ports:
+      - "${OPENAI_OAUTH_PUBLISHED_PORT:-10531}:10531"
+    environment:
+      OPENAI_OAUTH_HOST: 0.0.0.0
+      OPENAI_OAUTH_PORT: 10531
+      OPENAI_OAUTH_FILE: /data/.codex/auth.json
+      OPENAI_OAUTH_MODELS: ${OPENAI_OAUTH_MODELS:-}
+      OPENAI_OAUTH_CODEX_VERSION: ${OPENAI_OAUTH_CODEX_VERSION:-}
+      OPENAI_OAUTH_BASE_URL: ${OPENAI_OAUTH_BASE_URL:-}
+      OPENAI_OAUTH_CLIENT_ID: ${OPENAI_OAUTH_CLIENT_ID:-}
+      OPENAI_OAUTH_TOKEN_URL: ${OPENAI_OAUTH_TOKEN_URL:-}
+    volumes:
+      - "${HOME}/.codex:/data/.codex"
+    restart: unless-stopped
